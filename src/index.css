@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-charcoal font-body antialiased;
+  }
+  ::selection {
+    @apply bg-brass text-charcoal;
+  }
+}
+
+@layer utilities {
+  .dot-leader {
+    flex: 1;
+    border-bottom: 2px dotted rgba(23, 22, 26, 0.25);
+    margin: 0 0.6rem;
+    transform: translateY(-4px);
+  }
+
+  .ticket-cut {
+    position: relative;
+  }
+  .ticket-cut::before,
+  .ticket-cut::after {
+    content: "";
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: #17161a;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .ticket-cut::before {
+    left: -14px;
+  }
+  .ticket-cut::after {
+    right: -14px;
+  }
+
+  .perforated-edge {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(23, 22, 26, 0.35) 0,
+      rgba(23, 22, 26, 0.35) 6px,
+      transparent 6px,
+      transparent 14px
+    );
+    width: 2px;
+  }
+
+  .barber-stripe {
+    background: repeating-linear-gradient(
+      -45deg,
+      #5e2a2a 0px,
+      #5e2a2a 22px,
+      #f3ece1 22px,
+      #f3ece1 44px,
+      #17161a 44px,
+      #17161a 66px
+    );
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
